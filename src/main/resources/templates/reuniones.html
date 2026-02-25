@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Reuniones</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+
+<h2 class="mb-4">Gestion de Reuniones</h2>
+
+<div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+<div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+<div class="mb-3">
+    <a class="btn btn-primary" th:href="@{/reuniones/nuevo}">Nueva Reunión</a>
+    <a class="btn btn-secondary" th:href="@{/salas}">Ir a Salas</a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+    <tr>
+        <th>ID</th>
+        <th>Titulo</th>
+        <th>Fecha</th>
+        <th>Hora</th>
+        <th>Sala</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="r : ${reuniones}">
+        <td th:text="${r.id}"></td>
+        <td th:text="${r.titulo}"></td>
+        <td th:text="${r.fecha}"></td>
+        <td th:text="${r.hora}"></td>
+        <td th:text="${reunionService.nombreSala(r.salaId)}"></td>
+        <td>
+            <a class="btn btn-sm btn-warning"
+               th:href="@{/reuniones/editar/{id}(id=${r.id})}">Editar</a>
+
+            <a class="btn btn-sm btn-danger"
+               th:href="@{/reuniones/eliminar/{id}(id=${r.id})}"
+               onclick="return confirm('¿Desea eliminar esta reunión?')">
+                Eliminar
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
